@@ -1,0 +1,996 @@
+CodeCraftHub is a beginner-friendly learning platform API built with Python and Flask.
+
+It allows developers to track courses they want to learn. Course data is stored in a simple local JSON file instead of a database.
+
+This project is designed to help beginners learn the basic concepts of a REST API, including:
+
+    HTTP methods
+    JSON request and response data
+    CRUD operations
+    URL routes
+    HTTP status codes
+    Input validation
+    Reading and writing files with Python
+
+Features
+
+    Create a new course
+    View all courses
+    View one course by ID
+    Update an existing course
+    Delete a course
+    Automatically generate course IDs
+    Automatically create
+
+    courses.json
+
+    Automatically record a course creation timestamp
+    Validate required fields
+    Validate course statuses
+    Validate target dates
+    Return helpful JSON error messages
+    Store course data without a database
+
+Supported course statuses:
+
+Not Started
+In Progress
+Completed
+
+Technologies Used
+
+    Python 3
+    Flask
+    JSON
+
+    curl
+
+    for testing the API
+    No database
+    No authentication
+
+Project Structure
+
+codecrafthub/
+├── app.py
+├── courses.json
+└── README.md
+
+Installation
+1. Install Python
+
+Download and install Python 3 from:
+
+https://www.python.org/downloads/
+
+During installation on Windows, select:
+
+Add Python to PATH
+
+Verify that Python is installed:
+
+python --version
+
+On some systems, use:
+
+python3 --version
+
+You should see a version similar to:
+
+Python 3.12.0
+
+2. Create the Project Directory
+
+Create a directory for the project:
+
+mkdir codecrafthub
+cd codecrafthub
+
+Place the following files inside this directory:
+
+app.py
+README.md
+
+You do not need to create
+
+courses.json
+
+manually because the application creates it automatically.
+3. Create a Virtual Environment
+
+A virtual environment keeps this project's Python packages separate from other projects.
+macOS and Linux
+
+python3 -m venv venv
+
+Activate it:
+
+source venv/bin/activate
+
+Windows Command Prompt
+
+python -m venv venv
+venv\Scripts\activate
+
+Windows PowerShell
+
+python -m venv venv
+venv\Scripts\Activate.ps1
+
+When the virtual environment is active, you may see
+
+(venv)
+
+at the beginning of your terminal prompt.
+4. Install Flask
+
+Install Flask with:
+
+pip install Flask
+
+If your system uses
+
+pip3
+
+, run:
+
+pip3 install Flask
+
+Verify the installation:
+
+pip show Flask
+
+Running the Application
+
+From the project directory, activate the virtual environment and run:
+
+python app.py
+
+On some systems, use:
+
+python3 app.py
+
+You should see output similar to:
+
+* Running on http://127.0.0.1:5000
+
+The API is now available at:
+
+http://127.0.0.1:5000
+
+Keep this terminal window open while testing the API.
+
+To stop the application, press:
+
+CTRL + C
+
+Understanding the API
+
+An API allows applications to communicate with each other.
+
+CodeCraftHub provides a REST API. REST APIs use HTTP methods to perform operations on resources.
+
+In this project, the main resource is:
+
+courses
+
+The API base URL is:
+
+http://127.0.0.1:5000/api
+
+The course collection URL is:
+
+http://127.0.0.1:5000/api/courses
+
+HTTP Methods
+Method	Purpose
+
+POST
+
+	Create a new course
+
+GET
+
+	Retrieve course data
+
+PUT
+
+	Replace an existing course
+
+DELETE
+
+	Remove a course
+Common HTTP Status Codes
+Status Code	Meaning
+
+200 OK
+
+	The request succeeded
+
+201 CREATED
+
+	A new course was created
+
+400 BAD REQUEST
+
+	The request contains invalid data
+
+404 NOT FOUND
+
+	The requested course or endpoint does not exist
+
+405 METHOD NOT ALLOWED
+
+	The HTTP method is not supported
+
+500 INTERNAL SERVER ERROR
+
+	A server or file storage error occurred
+Course Data Format
+
+Every course contains these fields:
+Field	Required	Description
+
+id
+
+	Automatically generated	Unique numeric ID
+
+name
+
+	Yes	Course name
+
+description
+
+	Yes	Course description
+
+target_date
+
+	Yes	Target completion date in
+
+YYYY-MM-DD
+
+format
+
+status
+
+	Yes	
+
+Not Started
+
+,
+
+In Progress
+
+, or
+
+Completed
+
+created_at
+
+	Automatically generated	UTC creation timestamp
+
+Example course:
+
+{
+  "id": 1,
+  "name": "REST API Fundamentals",
+  "description": "Learn HTTP methods, status codes, and REST API design.",
+  "target_date": "2026-04-30",
+  "status": "Not Started",
+  "created_at": "2026-12-29T12:00:00Z"
+}
+
+API Endpoints
+1. Create a Course
+
+Creates a new course.
+Request
+
+POST /api/courses
+
+curl Command
+
+curl -i -X POST http://127.0.0.1:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "REST API Fundamentals",
+    "description": "Learn HTTP methods, status codes, and REST API design.",
+    "target_date": "2026-04-30",
+    "status": "Not Started"
+  }'
+
+Successful Response
+
+Status:
+
+201 CREATED
+
+Response:
+
+{
+  "id": 1,
+  "name": "REST API Fundamentals",
+  "description": "Learn HTTP methods, status codes, and REST API design.",
+  "target_date": "2026-04-30",
+  "status": "Not Started",
+  "created_at": "2026-12-29T12:00:00Z"
+}
+
+The actual
+
+id
+
+and
+
+created_at
+
+values are generated by the application.
+2. Get All Courses
+
+Returns every course stored in
+
+courses.json
+
+.
+Request
+
+GET /api/courses
+
+curl Command
+
+curl -i -X GET http://127.0.0.1:5000/api/courses
+
+Successful Response
+
+Status:
+
+200 OK
+
+Response:
+
+[
+  {
+    "id": 1,
+    "name": "REST API Fundamentals",
+    "description": "Learn HTTP methods, status codes, and REST API design.",
+    "target_date": "2026-04-30",
+    "status": "Not Started",
+    "created_at": "2026-12-29T12:00:00Z"
+  }
+]
+
+If there are no courses, the response is:
+
+[]
+
+3. Get One Course
+
+Returns one course using its ID.
+Request
+
+GET /api/courses/<id>
+
+For example:
+
+GET /api/courses/1
+
+curl Command
+
+curl -i -X GET http://127.0.0.1:5000/api/courses/1
+
+Successful Response
+
+Status:
+
+200 OK
+
+Response:
+
+{
+  "id": 1,
+  "name": "REST API Fundamentals",
+  "description": "Learn HTTP methods, status codes, and REST API design.",
+  "target_date": "2026-04-30",
+  "status": "Not Started",
+  "created_at": "2026-12-29T12:00:00Z"
+}
+
+Course Not Found
+
+If course
+
+999
+
+does not exist:
+
+curl -i -X GET http://127.0.0.1:5000/api/courses/999
+
+Response:
+
+404 NOT FOUND
+
+{
+  "error": "Course not found."
+}
+
+4. Update a Course
+
+Replaces the editable information for an existing course.
+
+The
+
+PUT
+
+request must include all required fields:
+
+    name
+
+    description
+
+    target_date
+
+    status
+
+The
+
+id
+
+and
+
+created_at
+
+fields are managed by the application and should not be included.
+Request
+
+PUT /api/courses/<id>
+
+curl Command
+
+curl -i -X PUT http://127.0.0.1:5000/api/courses/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "REST API Fundamentals",
+    "description": "Learn HTTP methods, JSON, status codes, and REST API design.",
+    "target_date": "2026-05-10",
+    "status": "In Progress"
+  }'
+
+Successful Response
+
+Status:
+
+200 OK
+
+Response:
+
+{
+  "id": 1,
+  "name": "REST API Fundamentals",
+  "description": "Learn HTTP methods, JSON, status codes, and REST API design.",
+  "target_date": "2026-05-10",
+  "status": "In Progress",
+  "created_at": "2026-12-29T12:00:00Z"
+}
+
+The original
+
+id
+
+and
+
+created_at
+
+values remain unchanged.
+5. Delete a Course
+
+Deletes a course using its ID.
+Request
+
+DELETE /api/courses/<id>
+
+curl Command
+
+curl -i -X DELETE http://127.0.0.1:5000/api/courses/1
+
+Successful Response
+
+Status:
+
+200 OK
+
+Response:
+
+{
+  "message": "Course deleted successfully."
+}
+
+After deletion, trying to retrieve the same course returns:
+
+{
+  "error": "Course not found."
+}
+
+Validation Rules
+Required Fields
+
+When creating or updating a course, all of these fields are required:
+
+{
+  "name": "...",
+  "description": "...",
+  "target_date": "...",
+  "status": "..."
+}
+
+Valid Status Values
+
+The status must be exactly one of these values:
+
+Not Started
+In Progress
+Completed
+
+For example, this is invalid:
+
+{
+  "status": "Started"
+}
+
+Valid Date Format
+
+Dates must use:
+
+YYYY-MM-DD
+
+Valid example:
+
+2026-04-30
+
+Invalid examples:
+
+04-30-2026
+30/04/2026
+April 30, 2026
+
+Testing the API
+Basic Testing Sequence
+
+Run these commands in order.
+1. Create a course
+
+curl -i -X POST http://127.0.0.1:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Python Basics",
+    "description": "Learn the fundamentals of Python programming.",
+    "target_date": "2026-06-01",
+    "status": "Not Started"
+  }'
+
+2. View all courses
+
+curl -i -X GET http://127.0.0.1:5000/api/courses
+
+3. View course 1
+
+curl -i -X GET http://127.0.0.1:5000/api/courses/1
+
+4. Update course 1
+
+curl -i -X PUT http://127.0.0.1:5000/api/courses/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Python Basics",
+    "description": "Learn Python syntax, functions, lists, and dictionaries.",
+    "target_date": "2026-06-15",
+    "status": "In Progress"
+  }'
+
+5. Delete course 1
+
+curl -i -X DELETE http://127.0.0.1:5000/api/courses/1
+
+6. Confirm deletion
+
+curl -i -X GET http://127.0.0.1:5000/api/courses/1
+
+The final request should return:
+
+404 NOT FOUND
+
+Test Missing Required Fields
+
+This request is missing
+
+description
+
+:
+
+curl -i -X POST http://127.0.0.1:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Incomplete Course",
+    "target_date": "2026-06-01",
+    "status": "Not Started"
+  }'
+
+Expected response:
+
+400 BAD REQUEST
+
+{
+  "error": "Missing required fields: description"
+}
+
+Test an Invalid Status
+
+curl -i -X POST http://127.0.0.1:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Invalid Status Course",
+    "description": "This course has an invalid status.",
+    "target_date": "2026-06-01",
+    "status": "Started"
+  }'
+
+Expected response:
+
+400 BAD REQUEST
+
+{
+  "error": "Invalid status. Status must be one of: Completed, In Progress, Not Started"
+}
+
+Test an Invalid Date
+
+curl -i -X POST http://127.0.0.1:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Invalid Date Course",
+    "description": "This course has an invalid target date.",
+    "target_date": "06-01-2026",
+    "status": "Not Started"
+  }'
+
+Expected response:
+
+400 BAD REQUEST
+
+{
+  "error": "target_date must use the YYYY-MM-DD format."
+}
+
+Test a Missing Course
+
+curl -i -X GET http://127.0.0.1:5000/api/courses/9999
+
+Expected response:
+
+404 NOT FOUND
+
+{
+  "error": "Course not found."
+}
+
+Troubleshooting
+Flask Is Not Installed
+Problem
+
+You see an error similar to:
+
+ModuleNotFoundError: No module named 'flask'
+
+Solution
+
+Install Flask:
+
+pip install Flask
+
+If needed:
+
+pip3 install Flask
+
+Make sure your virtual environment is activated before installing Flask.
+Python Command Is Not Recognized
+Problem
+
+You see:
+
+'python' is not recognized
+
+Solution
+
+Try:
+
+python3 app.py
+
+On Windows, reinstall Python and enable:
+
+Add Python to PATH
+
+Port 5000 Is Already in Use
+Problem
+
+Another application is using port
+
+5000
+
+.
+Solution
+
+Stop the other application, or change the port in
+
+app.py
+
+:
+
+app.run(debug=True, port=5001)
+
+Then use:
+
+http://127.0.0.1:5001
+
+in your curl commands.
+
+curl
+
+Is Not Recognized
+Problem
+
+Your terminal does not recognize the
+
+curl
+
+command.
+Solutions
+
+    Use a recent version of Windows, which normally includes curl.
+    Install curl separately.
+    Use an API client such as Postman or Insomnia.
+    Use a Python HTTP client.
+    Use PowerShell's
+
+    Invoke-RestMethod
+
+    .
+
+Example PowerShell request:
+
+Invoke-RestMethod `
+  -Method Post `
+  -Uri http://127.0.0.1:5000/api/courses `
+  -ContentType "application/json" `
+  -Body '{
+    "name": "Python Basics",
+    "description": "Learn Python programming.",
+    "target_date": "2026-06-01",
+    "status": "Not Started"
+  }'
+
+courses.json
+
+Contains Invalid JSON
+Problem
+
+The API returns a
+
+500 INTERNAL SERVER ERROR
+
+.
+
+The file may have been edited incorrectly.
+Solution
+
+Replace the contents of
+
+courses.json
+
+with:
+
+[]
+
+Make sure:
+
+    Strings use double quotes.
+    Objects use
+
+    {}
+
+    .
+    Arrays use
+
+    []
+
+    .
+    There are no trailing commas.
+
+Valid example:
+
+[
+  {
+    "id": 1,
+    "name": "Python Basics",
+    "description": "Learn Python.",
+    "target_date": "2026-06-01",
+    "status": "Not Started",
+    "created_at": "2026-12-29T12:00:00Z"
+  }
+]
+
+The API Returns
+
+404 NOT FOUND
+
+Check that:
+
+    Flask is running.
+    The URL is correct.
+    The course ID exists.
+    You are using the correct route.
+
+Correct examples:
+
+GET /api/courses
+GET /api/courses/1
+
+Incorrect example:
+
+GET /courses
+
+The API Returns
+
+405 METHOD NOT ALLOWED
+
+This means the endpoint does not support the HTTP method being used.
+
+For example, the application supports:
+
+POST /api/courses
+GET /api/courses
+GET /api/courses/<id>
+PUT /api/courses/<id>
+DELETE /api/courses/<id>
+
+The application does not define a
+
+PATCH
+
+endpoint.
+A PUT Request Returns a Validation Error
+
+PUT
+
+requires all editable course fields.
+
+Include all of these fields:
+
+{
+  "name": "Course name",
+  "description": "Course description",
+  "target_date": "2026-06-01",
+  "status": "Not Started"
+}
+
+How JSON File Storage Works
+
+CodeCraftHub uses Python's built-in
+
+json
+
+module.
+
+When the application reads courses, it:
+
+    Checks whether
+
+    courses.json
+
+    exists.
+    Creates the file with
+
+    []
+
+    if it does not exist.
+    Opens the file.
+    Converts the JSON data into a Python list.
+
+When the application saves courses, it:
+
+    Opens
+
+    courses.json
+
+    for writing.
+    Converts the Python list into JSON.
+    Writes the formatted data to the file.
+
+This approach is useful for learning, but it has limitations:
+
+    It is not designed for many users.
+    It does not provide database transactions.
+    Simultaneous writes could overwrite data.
+    Searching large files is inefficient.
+    There is no authentication or user separation.
+    All users would share the same course list.
+
+For a beginner REST API project, a JSON file is simple and easy to understand. A production application would normally use a database.
+Learning REST API Concepts
+
+This project demonstrates the CRUD pattern:
+CRUD Operation	HTTP Method	Endpoint
+Create	
+
+POST
+
+	
+
+/api/courses
+
+Read all	
+
+GET
+
+	
+
+/api/courses
+
+Read one	
+
+GET
+
+	
+
+/api/courses/<id>
+
+Update	
+
+PUT
+
+	
+
+/api/courses/<id>
+
+Delete	
+
+DELETE
+
+	
+
+/api/courses/<id>
+
+A typical REST API request contains:
+
+    An HTTP method
+    A URL
+    Optional headers
+    Optional JSON data
+
+Example:
+
+curl -X POST http://127.0.0.1:5000/api/courses \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Flask Basics",
+    "description": "Learn Flask.",
+    "target_date": "2026-06-01",
+    "status": "Not Started"
+  }'
+
+In this example:
+
+    POST
+
+    is the HTTP method.
+
+    /api/courses
+
+    is the endpoint.
+
+    Content-Type
+
+    tells the server that JSON is being sent.
+
+    -d
+
+    contains the request body.
+    The server responds with a status code and JSON data.
